@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dự án nhỏ của tôi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET & CHUNG ===== */
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family: 'Lexend', sans-serif;
+    /* Nền màu kem nhạt cho sáng trang web */
+    background: #fffaf5; 
+    color:#444;
+}
+
+/* ===== KHUNG CHUNG ===== */
+.init{
+    margin:25px;
+    padding:30px;
+    background:#ffffff;
+    border-radius:45px; 
+    box-shadow:0 10px 35px rgba(255, 127, 80, 0.1); /* Đổ bóng màu cá hồi nhẹ */
+}
+
+/* ===== HEADER ===== */
+.header{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    background: white;
+}
+
+.logo{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background: #ff7f50; /* Màu đỏ cá hồi */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 8px 20px rgba(255, 127, 80, 0.3);
+}
+
+.logo img{
+    width:85%;
+    height:85%;
+    object-fit:contain;
+    border-radius:50%;
+}
+
+.title{
+    flex:1;
+    text-align:center;
+    font-size:32px;
+    font-weight:800;
+    /* Gradient đỏ cá hồi sang cam ấm */
+    background: linear-gradient(90deg, #ff6b6b, #ff7f50);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ===== MENU ===== */
+nav{
+    margin:0 25px 30px;
+    padding:10px;
+    background: #ff7f50; /* Nền đỏ cá hồi chính */
+    border-radius:50px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+nav a, .dropbtn{
+    color:#ffffff;
+    padding:12px 22px;
+    border-radius:40px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:600;
+    background:rgba(255,255,255,0.2);
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav a:hover, .dropbtn:hover{
+    background:#ffffff;
+    color:#ff7f50;
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:50px;
+    background:#ffffff;
+    min-width:180px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    z-index:20;
+    overflow:hidden;
+}
+
+.dropdown-content a{
+    color: #ff7f50;
+    background: transparent;
+    border-radius: 0;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+
+/* ===== MAIN (CÁC HỘP NỘI DUNG) ===== */
+.main{
+    margin:25px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+}
+
+.box{
+    padding:30px;
+    border-radius:50px; /* Bo tròn cực mạnh */
+    transition:0.4s;
+}
+
+.box:hover{
+    transform:translateY(-10px);
+}
+
+.box h1{
+    text-align:center;
+    font-size:22px;
+    font-weight:800;
+    margin-bottom:20px;
+    letter-spacing: 1px;
+}
+
+.box p{
+    text-align:justify;
+    line-height:1.8;
+    font-size:15px;
+}
+
+/* PHỐI MÀU CÁC HỘP */
+/* Hộp 1: Đỏ cá hồi nhạt */
+.box:nth-child(1){ 
+    background: #ffefeb; 
+    color: #c0392b; 
+    border: 2px solid #ff7f50;
+}
+/* Hộp 2: Vàng kem sáng */
+.box:nth-child(2){ 
+    background: #fff9e6; 
+    color: #b8860b;
+    border: 2px solid #f1c40f;
+}
+/* Hộp 3: Cam san hô */
+.box:nth-child(3){ 
+    background: #fff0e6; 
+    color: #d35400;
+    border: 2px solid #e67e22;
+}
+/* Hộp 4: Đỏ ấm đậm (Nổi bật nhất) */
+.box:nth-child(4){ 
+    background: #ff7f50; 
+    color: #ffffff;
+    box-shadow: 0 15px 30px rgba(255, 127, 80, 0.3);
+}
+.box:nth-child(4) h1 { color: #fff9e6; }
+
+/* ẢNH & VIDEO */
+.box img {
+    border-radius:30px;
+    width: 100%;
+    margin-bottom: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+audio, video {
+    display:block;
+    margin:15px auto;
+    border-radius:25px;
+    width: 100%;
+}
+
+/* ===== FORM GÓP Ý ===== */
+.form-area{
+    background: #fff5f2;
+    border: 3px solid #ff7f50;
+    border-radius:50px;
+}
+
+.form-area h2{
+    color:#c0392b;
+    text-align:center;
+    font-weight:800;
+}
+
+input, textarea{
+    width:100%;
+    padding:15px 20px;
+    border-radius:30px;
+    border: 2px solid #ffd8cc;
+    font-size:15px;
+    margin-bottom: 15px;
+    outline: none;
+    font-family: inherit;
+}
+
+input:focus, textarea:focus {
+    border-color: #ff7f50;
+}
+
+button{
+    width: 100%;
+    padding:16px;
+    border-radius:40px;
+    border:none;
+    background: #ff7f50;
+    color: white;
+    font-weight:700;
+    font-size: 16px;
+    cursor:pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #ff6b6b;
+    box-shadow: 0 10px 20px rgba(255, 127, 80, 0.4);
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    background: #ff7f50;
+    color: white;
+    text-align:center;
+    padding:40px;
+    border-radius: 60px 60px 0 0;
+    margin: 40px 0 0 0;
+}
+
+@media (max-width:768px){
+    .main { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="init header">
+    <div class="logo">
+        <img src="logo-t1.jpg" alt="Logo">
+    </div>
+    <div class="title">T1 - ĐỘI TUYỂN LIÊN MINH VĨ ĐẠI </div>
+</div>
+
+<nav>
+    <a href="https://thptnguyenbinhkhiem.gialai.edu.vn/" target="_blank">Trang chủ</a>
+    <a href="#">Giới thiệu</a>
+
+    <div class="dropdown">
+        <button class="dropbtn">Lựa chọn</button>
+        <div class="dropdown-content">
+            <a href="#">Giới thiệu </a>
+            <a href="#">Hình ảnh tiêu biểu</a>
+            <a href="#">Âm nhạc</a>
+            <a href="#">Video giới thiệu</a>
+        </div>
+    </div>
+
+    <a href="#">Liên hệ</a>
+    <a href='thanh-vien.html' target='_blank'>Về chúng tôi</a>
+    <a href="https://ngoccs.edu.vn" target="_blank">Người hướng dẫn</a>
+</nav>
+
+<div class="main">
+
+    <div class="box">
+        <h1>GIỚI THIỆU CHUNG</h1>
+        <img src="faker.jpeg"> 
+        <p>
+            T1 là đội tuyển Liên Minh Huyền Thoại vĩ đại nhất lịch sử, biểu tượng của sự thống trị và bền bỉ đến từ Hàn Quốc. Với kỷ lục 6 lần vô địch thế giới và hàng loạt danh hiệu quốc nội LCK, T1 không chỉ là một đội tuyển mà còn là một "đế chế" trong làng Esports. Thành công của đội gắn liền với tên tuổi của Faker – huyền thoại sống và là biểu tượng toàn cầu của bộ môn này. Dù trải qua nhiều thăng trầm và thay đổi nhân sự, T1 luôn giữ vững bản sắc với lối chơi kỷ luật, khả năng xoay chuyển cục diện ngoạn mục và một lượng người hâm mộ khổng lồ trên toàn thế giới.
+        </p>
+    </div>
+
+    <div class="box">
+        <h1>HÌNH ẢNH TIÊU BIỂU</h1>
+        <div class="img-grid">
+            <img src="t1-2016.jpg">
+            <img src="t1-2023.jpg">
+            <img src="t1-2024.jpg">
+            <img src="t1-2025.jpg">
+        </div>
+        <p>
+            Với 6 lần vô địch giải đấu lớn nhất "World 2013-2015-2016-2023-2024-2025". Và 2 lần vô địch giải đấu "MSI 2016_2017". Cuối cùng là vô địch 10 lần giải đấu quốc nội đủ chứng minh cho thấy mực độ ảnh hưởng của đội tuyển này"
+        </p>
+    </div>
+
+    <div class="box">
+        <h1>ÂM NHẠC NỔI BẬT</h1>
+        <p style="text-align:center; font-weight:bold;"> LEGENDS NEVER DIE </p>
+        <audio controls>
+            <source src="Legends-Never-Die.mp3" type="audio/mpeg">
+        </audio>
+        <p>
+           Legends Never Die là bản thánh ca bất hủ của Chung kết Thế giới 2017, tôn vinh ý chí quật cường và sự hy sinh để trở thành huyền thoại. Với giọng hát đầy nội lực của Against The Current, bài hát này đã trở thành biểu tượng gắn liền với những khoảnh khắc lịch sử của Faker và T1, khẳng định một thông điệp mạnh mẽ: Những huyền thoại thực thụ sẽ không bao giờ lụi tàn, họ chỉ càng rực rỡ hơn qua những thử thách nghiệt ngã.
+        </p>
+    </div>
+
+    <div class="box">
+        <h1>CHUNG KẾT THẾ GIỚI 2025</h1>
+        <p style="text-align:center;"> Hành trình của T1 </p>
+        <video controls>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        <h6 style="text-align:center; opacity:0.6;"> file mất thì thôi nha thầy :) </h6>
+    </div>
+
+</div>
+
+<div class="init form-area">
+    <h2> MỤC LIÊN HỆ</h2>
+    <form>
+        <h2 style="font-size: 18px; margin-bottom: 20px;">
+        "Góp ý cho trang web của tôi"
+        </h2>
+        <label>Họ và tên:</label>
+        <input type="text">
+
+        <label>Lớp:</label>
+        <input type="text">
+
+        <label>Email:</label>
+        <input type="email">
+
+        <label>Góp ý:</label>
+        <textarea rows="5"></textarea>
+
+        <button type="submit">Gửi góp ý ngay</button>
+    </form>
+</div>
+
+<div class="footer">
+    <div style="margin-bottom: 10px;">
+        <strong>T1 - Đội tuyển liên minh vĩ đại</strong>
+    </div>
+
+    <div style="margin-bottom: 10px;">
+        Trang web của <strong>Lê Phước Toàn</strong>
+        <h6 style="margin:5px 0; opacity: 0.8;">dựa vào trang web của trcaovdung</h6>
+    </div>
+
+    <div>
+        Lớp 12A<sup>3</sup> – Trường THPT Nguyễn Bỉnh Khiêm – Gia Lai
+    </div>
+
+    <div style="margin-top: 20px; font-weight: bold; font-size: 1.2em;">
+          "T1 FIGHTING!!"
+    </div>
+</div>
+
+</body>
+</html>

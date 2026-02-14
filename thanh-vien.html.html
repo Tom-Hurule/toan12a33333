@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thành Viên - T1 Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===== RESET & CHUNG ===== */
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family: 'Lexend', sans-serif;
+    background: #fffaf5; /* Nền kem nhạt đồng bộ */
+    color:#444;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Căn giữa toàn màn hình */
+}
+
+/* ===== KHUNG THÀNH VIÊN ===== */
+.member-card {
+    background: #ffffff;
+    padding: 60px 40px;
+    border-radius: 60px; /* Bo tròn cực mạnh */
+    border: 3px solid #ff7f50; /* Viền đỏ cá hồi */
+    box-shadow: 0 20px 50px rgba(255, 127, 80, 0.2);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    transition: 0.4s;
+}
+
+.member-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(255, 127, 80, 0.3);
+}
+
+.title-big {
+    font-size: 50px;
+    font-weight: 800;
+    margin: 0;
+    background: linear-gradient(90deg, #ff6b6b, #ff7f50);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.name {
+    font-size: 28px;
+    font-weight: 400;
+    color: #c0392b;
+    margin-top: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Dấu gạch dưới trang trí */
+.name::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 4px;
+    background: #ff7f50;
+    margin: 10px auto 0;
+    border-radius: 10px;
+}
+
+/* Nút quay lại trang chủ */
+.back-btn {
+    margin-top: 40px;
+    display: inline-block;
+    padding: 12px 30px;
+    background: #ff7f50;
+    color: white;
+    text-decoration: none;
+    border-radius: 40px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background: #ff6b6b;
+    box-shadow: 0 10px 20px rgba(255, 127, 80, 0.3);
+}
+
+</style>
+</head>
+<body>
+
+    <div class="member-card">
+        <h1 class="title-big">THÀNH VIÊN</h1>
+        <div class="name">Lê Phước Toàn</div>
+        <br>
+        <a href="index.html" class="back-btn">← Quay lại trang chủ</a>
+    </div>
+
+</body>
+</html>
